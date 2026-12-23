@@ -20,4 +20,6 @@ Then visit `http://localhost:8000`.
 - `game.js` - basic game initialization and rendering setup
 - `assets/` - intended location for future images, audio, and other game assets
 
-This is an initial scaffold; gameplay has not been implemented yet.
+The current project includes the arcade-style menu interface, level selection,
+instructions panel, race view, pause controls, and restart controls. Full
+traffic and collision gameplay has not been implemented yet.

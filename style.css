@@ -1,8 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800;900&family=Inter:wght@500;700&display=swap");
+
 :root {
   color-scheme: dark;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #101820;
-  color: #ffffff;
+  --yellow: #ffd21c;
+  --cyan: #29d9ff;
+  --ink: #090d18;
+  --panel: rgb(10 15 29 / 92%);
 }
 
 * {
@@ -13,53 +16,404 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #101820;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 15%, rgb(34 71 104 / 45%), transparent 42%),
+    linear-gradient(135deg, #070912 0%, #111827 55%, #05060a 100%);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px);
+  background-size: 100% 4px;
+}
+
+button {
+  font: inherit;
 }
 
 .game-shell {
-  display: flex;
+  display: grid;
   min-height: 100vh;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
+  place-items: center;
+  padding: 18px;
 }
 
-.game-header {
-  width: min(100%, 480px);
-  text-align: center;
-}
-
-.game-header h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.5rem, 5vw, 2.25rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.game-container {
-  width: min(100%, 480px);
+.game-frame {
+  position: relative;
+  width: min(480px, calc(100vw - 36px));
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border: 3px solid #ffffff;
-  border-radius: 0.5rem;
-  background: #202a33;
-  box-shadow: 0 0.75rem 2.5rem rgb(0 0 0 / 45%);
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-radius: 18px;
+  background: #151b24;
+  box-shadow: 0 30px 90px rgb(0 0 0 / 70%), inset 0 0 0 1px rgb(255 255 255 / 8%);
 }
 
 #gameCanvas {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: #202a33;
 }
 
-@media (max-height: 820px) {
+.screen,
+.modal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+}
+
+.screen.active,
+.modal.open {
+  display: flex;
+}
+
+#menuScreen {
+  align-items: stretch;
+  background:
+    linear-gradient(180deg, rgb(5 8 18 / 8%) 20%, rgb(5 8 18 / 88%) 100%);
+}
+
+.menu-content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11% 8% 9%;
+  text-align: center;
+}
+
+.title-lockup {
+  width: 100%;
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 80%));
+  transform: skewY(-3deg);
+}
+
+.title-kicker,
+.eyebrow {
+  display: block;
+  color: var(--yellow);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.title-lockup h1 {
+  margin: 0.15em 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(4.2rem, 21vw, 7.2rem);
+  font-weight: 900;
+  line-height: 0.68;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.title-lockup h1 span,
+.title-lockup h1 strong {
+  display: block;
+}
+
+.title-lockup h1 span {
+  color: #fff;
+  -webkit-text-stroke: 2px #fff;
+  text-shadow: 5px 5px 0 #e52d38;
+}
+
+.title-lockup h1 strong {
+  color: var(--yellow);
+  font-size: 1.08em;
+  -webkit-text-stroke: 2px var(--yellow);
+  text-shadow: 5px 5px 0 #d82334;
+}
+
+.menu-actions,
+.level-panel,
+.pause-card,
+.instructions-panel {
+  width: 100%;
+}
+
+.primary-button,
+.secondary-button,
+.text-button,
+.level-card,
+.icon-button,
+.close-button {
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 10px;
+  border-radius: 4px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.primary-button {
+  background: var(--yellow);
+  color: #111;
+  box-shadow: 0 5px 0 #b58d00, 0 10px 24px rgb(255 210 28 / 22%);
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+}
+
+.secondary-button {
+  border: 1px solid rgb(255 255 255 / 35%);
+  background: rgb(14 20 35 / 86%);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.level-card:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(2px);
+}
+
+#levelsScreen,
+#pauseScreen {
+  align-items: center;
+  justify-content: center;
+  padding: 7%;
+  background: rgb(4 7 15 / 76%);
+  backdrop-filter: blur(5px);
+}
+
+.panel,
+.pause-card {
+  border: 1px solid rgb(255 255 255 / 16%);
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 5%), transparent 38%),
+    var(--panel);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 55%);
+}
+
+.level-panel {
+  padding: 8%;
+  clip-path: polygon(0 0, 94% 0, 100% 7%, 100% 100%, 6% 100%, 0 93%);
+}
+
+.level-panel h2,
+.pause-card h2,
+.instructions-panel h2 {
+  margin: 0.1em 0 0.45em;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 3.2rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.level-list {
+  display: grid;
+  gap: 8px;
+}
+
+.level-card {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  min-height: 68px;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 3px;
+  background: rgb(255 255 255 / 5%);
+  text-align: left;
+}
+
+.level-card.selected {
+  border-color: var(--yellow);
+  background: rgb(255 210 28 / 14%);
+  box-shadow: inset 4px 0 var(--yellow);
+}
+
+.level-number {
+  color: var(--yellow);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.level-card strong,
+.level-card small {
+  display: block;
+}
+
+.level-card strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.level-card small {
+  margin-top: 2px;
+  color: #aeb7c7;
+  font-size: 0.67rem;
+}
+
+.text-button {
+  width: 100%;
+  margin-top: 15px;
+  background: transparent;
+  color: #bdc5d4;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hud-screen {
+  pointer-events: none;
+}
+
+.hud {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px;
+  background: linear-gradient(180deg, rgb(5 7 14 / 85%), transparent);
+  pointer-events: auto;
+}
+
+.hud-label {
+  display: block;
+  color: var(--yellow);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hud strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+
+.hud-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 50%;
+  background: rgb(8 12 22 / 82%);
+  font-size: 1.15rem;
+}
+
+.pause-card {
+  max-width: 330px;
+  padding: 10%;
+  text-align: center;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+.modal {
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 7%;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(2 4 10 / 78%);
+  backdrop-filter: blur(6px);
+}
+
+.instructions-panel {
+  position: relative;
+  padding: 9% 8%;
+  border: 1px solid rgb(255 255 255 / 18%);
+  background: var(--panel);
+  box-shadow: 0 25px 70px rgb(0 0 0 / 70%);
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: transparent;
+  font-size: 1.8rem;
+}
+
+.instructions-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.instructions-list li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 10px;
+  align-items: start;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding-top: 12px;
+}
+
+.instructions-list li > span {
+  color: var(--yellow);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.instructions-list p {
+  margin: 0;
+  color: #bac3d3;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.instructions-list strong {
+  display: block;
+  color: #fff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+
+@media (max-height: 760px) {
   .game-shell {
-    justify-content: flex-start;
+    padding: 8px;
   }
 
-  .game-container {
-    width: min(100%, calc((100vh - 6rem) * 2 / 3));
+  .game-frame {
+    width: min(410px, calc(100vw - 16px), calc((100vh - 16px) * 2 / 3));
+  }
+
+  .level-panel h2,
+  .pause-card h2,
+  .instructions-panel h2 {
+    font-size: 2.5rem;
   }
 }

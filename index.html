@@ -12,14 +12,88 @@
   </head>
   <body>
     <main class="game-shell">
-      <header class="game-header">
-        <h1>Traffic Dash</h1>
-      </header>
-
-      <section class="game-container" aria-label="Traffic Dash game">
+      <section class="game-frame" aria-label="Traffic Dash game">
         <canvas id="gameCanvas" width="480" height="720">
           Your browser does not support HTML5 Canvas.
         </canvas>
+
+        <div class="screen active" id="menuScreen" data-screen>
+          <div class="menu-content">
+            <div class="title-lockup">
+              <span class="title-kicker">Night Circuit presents</span>
+              <h1><span>Traffic</span><strong>Dash</strong></h1>
+            </div>
+            <div class="menu-actions">
+              <button class="primary-button" id="startMenuButton" type="button">
+                Start Game
+              </button>
+              <button class="secondary-button" id="instructionsButton" type="button">
+                How to Play
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="levelsScreen" data-screen>
+          <div class="panel level-panel">
+            <p class="eyebrow">Select route</p>
+            <h2>Choose Level</h2>
+            <div class="level-list" role="radiogroup" aria-label="Game level">
+              <button class="level-card selected" type="button" role="radio" aria-checked="true" data-level="rookie">
+                <span class="level-number">01</span>
+                <span><strong>City Rush</strong><small>Easy · 3 lanes</small></span>
+              </button>
+              <button class="level-card" type="button" role="radio" aria-checked="false" data-level="pro">
+                <span class="level-number">02</span>
+                <span><strong>Night Sprint</strong><small>Medium · Fast traffic</small></span>
+              </button>
+              <button class="level-card" type="button" role="radio" aria-checked="false" data-level="expert">
+                <span class="level-number">03</span>
+                <span><strong>Overdrive</strong><small>Hard · Heavy traffic</small></span>
+              </button>
+            </div>
+            <button class="primary-button" id="launchButton" type="button">Race</button>
+            <button class="text-button" id="levelsBackButton" type="button">Back to menu</button>
+          </div>
+        </div>
+
+        <div class="screen hud-screen" id="gameScreen" data-screen>
+          <div class="hud">
+            <div>
+              <span class="hud-label">Route</span>
+              <strong id="routeName">City Rush</strong>
+            </div>
+            <div class="hud-actions">
+              <button class="icon-button" id="pauseButton" type="button" aria-label="Pause game">Ⅱ</button>
+              <button class="icon-button" id="restartButton" type="button" aria-label="Restart game">↻</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen pause-screen" id="pauseScreen" data-screen>
+          <div class="pause-card">
+            <p class="eyebrow">Race paused</p>
+            <h2>Hold Up</h2>
+            <button class="primary-button" id="resumeButton" type="button">Resume</button>
+            <button class="secondary-button" id="pauseRestartButton" type="button">Restart</button>
+            <button class="text-button" id="pauseMenuButton" type="button">Exit to menu</button>
+          </div>
+        </div>
+
+        <div class="modal" id="instructionsModal" aria-hidden="true">
+          <div class="modal-backdrop" data-close-instructions></div>
+          <section class="instructions-panel" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle">
+            <button class="close-button" id="closeInstructionsButton" type="button" aria-label="Close instructions">×</button>
+            <p class="eyebrow">Driver brief</p>
+            <h2 id="instructionsTitle">How to Play</h2>
+            <ol class="instructions-list">
+              <li><span>01</span><p><strong>Steer</strong>Use ← and → or A and D to change lanes.</p></li>
+              <li><span>02</span><p><strong>Avoid traffic</strong>Keep clear of cars and roadside hazards.</p></li>
+              <li><span>03</span><p><strong>Go the distance</strong>Survive for the longest run and beat your best.</p></li>
+            </ol>
+            <button class="primary-button" id="instructionsDoneButton" type="button">Got It</button>
+          </section>
+        </div>
       </section>
     </main>
 
